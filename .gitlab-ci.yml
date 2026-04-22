@@ -1,0 +1,78 @@
+stages:
+  - lint
+  - build
+  - test
+
+variables:
+  DOCKER_USER: "dezj20"
+
+lint_infra:
+  stage: lint
+  image: python:3.12-alpine
+  script:
+    - cd infra
+    - pip install flake8
+    - flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+    - flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+
+lint_caller:
+  stage: lint
+  image: node:20-alpine
+  script:
+    - cd caller
+    - npm ci
+    - npm run lint
+
+.kaniko_build: &kaniko_build
+  stage: build
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  script:
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"https://index.docker.io/v1/\":{\"auth\":\"$(echo -n ${REGISTRY_USER}:${REGISTRY_PASSWORD} | base64 | tr -d '\n')\"}}}" > /kaniko/.docker/config.json
+
+    - /kaniko/executor
+      --context "${CI_PROJECT_DIR}/${BUILD_DIR}"
+      --dockerfile "${CI_PROJECT_DIR}/${BUILD_DIR}/Dockerfile"
+      --destination "${DOCKER_USER}/${IMAGE_NAME}:${CI_COMMIT_SHORT_SHA}"
+      --destination "${DOCKER_USER}/${IMAGE_NAME}:latest"
+
+build_master:
+  variables:
+    BUILD_DIR: "infra"
+    IMAGE_NAME: "docker-swarm-infra"
+  <<: *kaniko_build
+
+build_client:
+  variables:
+    BUILD_DIR: "caller"
+    IMAGE_NAME: "docker-swarm-caller"
+  <<: *kaniko_build
+
+test_infra_integration:
+  stage: test
+  image: python:3.12-alpine
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+  script:
+    - cd infra
+    - pip install -r requirements.txt
+    - echo "Lancement des tests unitaires..."
+    - pip install pytest pytest-asyncio pytest-mock
+    - PYTHONPATH=. pytest -v --disable-warnings tests/
+    # - pytest
+
+test_caller:
+  stage: test
+  image: node:20-alpine
+  script:
+    - cd caller
+    - npm i
+    - npm install -g @angular/cli
+    - apk add --no-cache chromium
+    - export CHROME_BIN=/usr/bin/chromium
+    - echo "Lancement des tests e2e..."
+    - ng test --no-watch --no-progress --browsers=ChromeHeadlessCI

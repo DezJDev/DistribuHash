@@ -1,0 +1,25 @@
+<div class="results">
+    <h2>Results</h2>
+    @if (entries.length === 0) {
+        <p class="empty">No results yet.</p>
+    }
+    <div class="list">
+        @for (entry of entries; track entry.hash) {
+            <div
+                class="entry"
+                [class.found]="!entry.notFound"
+                [class.not-found]="entry.notFound"
+            >
+                <span class="hash">{{ entry.hash }}</span>
+                @if (entry.notFound) {
+                    <span class="badge fail">Not found</span>
+                } @else {
+                    <span class="solution">{{ entry.solution }}</span>
+                    @if (entry.cached) {
+                        <span class="badge cache">cached</span>
+                    }
+                }
+            </div>
+        }
+    </div>
+</div>

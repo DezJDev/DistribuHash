@@ -1,0 +1,110 @@
+.stats {
+    padding: 1rem;
+    background: #1e1e2e;
+    border-radius: 8px;
+}
+h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    color: #cdd6f4;
+}
+.status-bar {
+    padding: 0.4rem 0.75rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    background: rgba(108, 112, 134, 0.2);
+    color: #6c7086;
+    text-align: center;
+    margin-bottom: 0.75rem;
+}
+.status-bar.working {
+    background: rgba(166, 227, 161, 0.15);
+    color: #a6e3a1;
+}
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.stat {
+    display: flex;
+    flex-direction: column;
+    background: #313244;
+    padding: 0.5rem;
+    border-radius: 4px;
+}
+.label {
+    font-size: 0.75rem;
+    color: #6c7086;
+    text-transform: uppercase;
+}
+.value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #cdd6f4;
+}
+.current {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-bottom: 0.75rem;
+}
+.hash {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: #f9e2af;
+    word-break: break-all;
+}
+.workers-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.workers-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+.worker-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    background: rgba(108, 112, 134, 0.15);
+    color: #6c7086;
+}
+.worker-tag.working {
+    background: rgba(166, 227, 161, 0.15);
+    color: #a6e3a1;
+}
+.worker-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6c7086;
+}
+.worker-tag.working .worker-dot {
+    background: #a6e3a1;
+}
+.worker-id {
+    font-weight: 600;
+}
+.worker-hash {
+    font-family: monospace;
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+.worker-state {
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+.no-workers {
+    font-size: 0.75rem;
+    color: #6c7086;
+    font-style: italic;
+}
+

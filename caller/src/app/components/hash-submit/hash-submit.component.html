@@ -1,0 +1,18 @@
+<div class="hash-submit">
+    <h2>Crack Password</h2>
+    <form (ngSubmit)="submit()">
+        <input
+            type="text"
+            [(ngModel)]="passwordInput"
+            name="password"
+            placeholder="Enter a password (4 characters)"
+            minlength="4"
+            maxlength="4"
+            [class.invalid]="passwordInput.length > 0 && !isValid()"
+        />
+        <button type="submit" [disabled]="!isValid()">Crack</button>
+    </form>
+    @if (passwordInput.length > 0 && !isValid()) {
+        <p class="error">Invalid password. Must be a 4 characters one.</p>
+    }
+</div>

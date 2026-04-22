@@ -1,0 +1,26 @@
+<div class="app">
+    <header>
+        <h1>MD5 Brute Force</h1>
+        <span
+            class="connection-badge"
+            [class.connected]="connected"
+            [class.disconnected]="!connected"
+        >
+            {{ connected ? 'Connected' : 'Disconnected' }}
+        </span>
+    </header>
+
+    <main>
+        <div class="left-panel">
+            <app-hash-submit />
+            <app-mode-controls />
+            <app-queue />
+        </div>
+        <div class="right-panel">
+            <app-stats />
+            <app-results />
+        </div>
+    </main>
+</div>
+
+<router-outlet />

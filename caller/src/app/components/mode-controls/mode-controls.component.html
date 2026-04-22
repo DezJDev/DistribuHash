@@ -1,0 +1,27 @@
+<div class="mode-controls">
+    <h2>Auto Generation</h2>
+    <div class="modes">
+        <button
+            [class.active]="activeMode === 'mode_light'"
+            (click)="setMode('mode_light')"
+        >
+            Light (10s)
+        </button>
+        <button
+            [class.active]="activeMode === 'mode_medium'"
+            (click)="setMode('mode_medium')"
+        >
+            Medium (5s)
+        </button>
+        <button
+            [class.active]="activeMode === 'mode_heavy'"
+            (click)="setMode('mode_heavy')"
+        >
+            Heavy (1s)
+        </button>
+    </div>
+    <div class="actions">
+        <button class="stop-auto" (click)="stopAuto()">Stop Auto</button>
+        <button class="stop-all" (click)="stopAll()">Stop All</button>
+    </div>
+</div>

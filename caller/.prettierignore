@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Angular cache
+.angular/
+
+# Testing
+coverage/
+
+# Lock files
+package-lock.json
+
+# Environment files
+.env
+.env.*
+!.env.example

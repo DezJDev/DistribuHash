@@ -1,0 +1,47 @@
+<div class="stats">
+    <h2>System Status</h2>
+    <div class="status-bar" [class.working]="status === 'Working'">
+        {{ status }}
+    </div>
+    <div class="grid">
+        <div class="stat">
+            <span class="label">Workers</span>
+            <span class="value">{{ workers }}</span>
+        </div>
+        <div class="stat">
+            <span class="label">Queue</span>
+            <span class="value">{{ queueLen }}</span>
+        </div>
+    </div>
+    @if (activeHashes.length > 0) {
+        <div class="current">
+            <span class="label">Cracking</span>
+            @for (hash of activeHashes; track hash) {
+                <span class="hash">{{ hash }}</span>
+            }
+        </div>
+    }
+    <div class="workers-section">
+        <span class="label">Workers</span>
+        <div class="workers-list">
+            @for (w of sortedWorkers; track $index) {
+                <div
+                    class="worker-tag"
+                    [class.working]="w.status === 'working'"
+                    [class.idle]="w.status === 'idle'"
+                >
+                    <span class="worker-dot"></span>
+                    <span class="worker-id">#{{ $index + 1 }}</span>
+                    @if (w.status === 'working' && w.hash) {
+                        <span class="worker-hash">{{ w.hash }}</span>
+                    } @else {
+                        <span class="worker-state">{{ w.status }}</span>
+                    }
+                </div>
+            }
+            @if (sortedWorkers.length === 0) {
+                <span class="no-workers">No workers connected</span>
+            }
+        </div>
+    </div>
+</div>

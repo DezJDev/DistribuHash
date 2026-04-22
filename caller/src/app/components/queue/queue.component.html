@@ -1,0 +1,14 @@
+<div class="queue">
+    <h2>Queue ({{ items.length }})</h2>
+    @if (items.length === 0) {
+        <p class="empty">Queue is empty.</p>
+    }
+    <div class="list">
+        @for (item of items; track item.md5) {
+            <div class="item">
+                <span class="index">#{{ item.index + 1 }}</span>
+                <span class="md5">{{ item.md5 }}</span>
+            </div>
+        }
+    </div>
+</div>

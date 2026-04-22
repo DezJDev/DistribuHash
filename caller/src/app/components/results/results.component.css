@@ -1,0 +1,58 @@
+.results {
+    padding: 1rem;
+    background: #1e1e2e;
+    border-radius: 8px;
+}
+h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    color: #cdd6f4;
+}
+.empty {
+    color: #6c7086;
+    font-size: 0.85rem;
+}
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-height: 300px;
+    overflow-y: auto;
+}
+.entry {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+.entry.found {
+    background: rgba(166, 227, 161, 0.1);
+}
+.entry.not-found {
+    background: rgba(243, 139, 168, 0.1);
+}
+.hash {
+    font-family: monospace;
+    color: #bac2de;
+}
+.solution {
+    font-family: monospace;
+    font-weight: 600;
+    color: #a6e3a1;
+}
+.badge {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    font-weight: 600;
+}
+.badge.cache {
+    background: #585b70;
+    color: #cdd6f4;
+}
+.badge.fail {
+    background: rgba(243, 139, 168, 0.2);
+    color: #f38ba8;
+}

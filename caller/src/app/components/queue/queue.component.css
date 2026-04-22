@@ -1,0 +1,38 @@
+.queue {
+    padding: 1rem;
+    background: #1e1e2e;
+    border-radius: 8px;
+}
+h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    color: #cdd6f4;
+}
+.empty {
+    color: #6c7086;
+    font-size: 0.85rem;
+}
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.6rem;
+    background: #313244;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+.index {
+    color: #6c7086;
+    min-width: 2rem;
+}
+.md5 {
+    font-family: monospace;
+    color: #bac2de;
+}
